@@ -2,7 +2,7 @@ import PageHeader from '../../components/ui/PageHeader'
 import Card from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
 import { useAuth } from '../../context/AuthContext'
-import { staffProfile, departmentColleagues, staffTasks, notices } from '../../data/mock'
+import { staffProfile, departmentColleagues, staffTasks, notices } from '../../data/mocks'
 
 export default function StaffDashboard() {
   const { user } = useAuth()

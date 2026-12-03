@@ -29,7 +29,7 @@ export default function AppRoutes() {
   return (
     <Routes>
       
-      <Route index element={dashboards[role]} />
+      <Route path="/" element={<LandingPage />} />
       <Route path="/login/:role" element={<LoginPage />} />
 
       {ROLES.map((role) => (

@@ -5,7 +5,7 @@ import StatCard from '../../components/ui/StatCard'
 import Card from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
 import { useAuth } from '../../context/AuthContext'
-import { adminStats, studentsPerClass, recentStudents, dorms, notices } from '../../data/mock'
+import { adminStats, studentsPerClass, recentStudents, dorms, notices } from '../../data/mocks'
 
 const quickActions = [
   { label: 'Register student', to: '/admin/students', icon: UserPlus },

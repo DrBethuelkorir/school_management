@@ -3,7 +3,7 @@ import PageHeader from '../../components/ui/PageHeader'
 import StatCard from '../../components/ui/StatCard'
 import Card from '../../components/ui/Card'
 import { useAuth } from '../../context/AuthContext'
-import { teacherStats, todaySchedule, teacherClasses, notices } from '../../data/mock'
+import { teacherStats, todaySchedule, teacherClasses, notices } from '../../data/mocks'
 
 export default function TeacherDashboard() {
   const { user } = useAuth()

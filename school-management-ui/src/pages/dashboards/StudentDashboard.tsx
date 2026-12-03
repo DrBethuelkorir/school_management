@@ -2,7 +2,7 @@ import PageHeader from '../../components/ui/PageHeader'
 import Card from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
 import { useAuth } from '../../context/AuthContext'
-import { studentProfile, studentSubjects, studentResults, notices } from '../../data/mock'
+import { studentProfile, studentSubjects, studentResults, notices } from '../../data/mocks'
 
 export default function StudentDashboard() {
   const { user } = useAuth()

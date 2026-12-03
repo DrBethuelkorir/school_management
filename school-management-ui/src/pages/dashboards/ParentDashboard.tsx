@@ -4,7 +4,7 @@ import StatCard from '../../components/ui/StatCard'
 import Card from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
 import { useAuth } from '../../context/AuthContext'
-import { children, feeSummary, notices } from '../../data/mock'
+import { children, feeSummary, notices } from '../../data/mocks'
 
 const kes = (n: number) => `KES ${n.toLocaleString()}`
 
