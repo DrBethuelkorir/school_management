@@ -2,11 +2,15 @@ import { BookOpen, GraduationCap, Library, CalendarClock } from 'lucide-react'
 import PageHeader from '../../components/ui/PageHeader'
 import StatCard from '../../components/ui/StatCard'
 import Card from '../../components/ui/Card'
+import { studentsData } from '../../data/adminLists'
 import { useAuth } from '../../context/AuthContext'
 import { teacherStats, todaySchedule, teacherClasses, notices } from '../../data/mocks'
 
 export default function TeacherDashboard() {
   const { user } = useAuth()
+  // TODO: from your API. Set to null if this teacher is not a class teacher.
+const classTeacherOf: string | null = 'Form 1 East'
+const myStream = classTeacherOf ? studentsData.filter((s) => s.stream === classTeacherOf) : []
 
   return (
     <>
@@ -57,10 +61,39 @@ export default function TeacherDashboard() {
           </div>
         </Card>
       </div>
+      {classTeacherOf && (
+  <Card title={`Class teacher: ${classTeacherOf}`} className="mt-6" noPadding
+        action={<span className="text-sm text-muted">{myStream.length} students</span>}>
+    <div className="overflow-x-auto">
+      <table className="w-full text-left text-sm">
+        <thead className="bg-slate-50 text-xs uppercase tracking-wide text-muted">
+          <tr>
+            <th className="px-5 py-3 font-medium">Adm No.</th>
+            <th className="px-5 py-3 font-medium">Name</th>
+            <th className="px-5 py-3 font-medium">Dorm</th>
+            <th className="px-5 py-3 font-medium">Guardian</th>
+            <th className="px-5 py-3 font-medium">Guardian phone</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-slate-100">
+          {myStream.map((s) => (
+            <tr key={s.id} className="hover:bg-slate-50">
+              <td className="px-5 py-3 text-slate-600">{s.adm}</td>
+              <td className="px-5 py-3 font-medium text-ink">{s.firstName} {s.lastName}</td>
+              <td className="px-5 py-3 text-slate-600">{s.dorm}</td>
+              <td className="px-5 py-3 text-slate-600">{s.guardian}</td>
+              <td className="px-5 py-3 text-slate-600">{s.guardianPhone}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Card>
+)}
 
       <Card title="Notices" className="mt-6" noPadding>
         <ul className="divide-y divide-slate-100">
-          {notices.map((n: { id: string; title: string; date: string }) => (
+          {notices.map((n) => (
             <li key={n.id} className="flex items-center justify-between gap-4 px-5 py-3.5">
               <p className="text-sm font-medium text-ink">{n.title}</p>
               <span className="shrink-0 text-xs text-muted">{n.date}</span>

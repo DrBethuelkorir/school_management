@@ -1,6 +1,8 @@
 import {
   LayoutDashboard, Users, GraduationCap, BookOpen, Building2,
   CalendarDays, ClipboardList, Wallet, Bell, UserRound, Home,
+  ArrowRightLeft,
+  Layers,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import type { Role } from '../types'
@@ -26,6 +28,8 @@ export const NAV_ITEMS: Record<Role, NavItem[]> = {
     { label: 'Classes', to: '/admin/classes', icon: BookOpen },
     { label: 'Departments', to: '/admin/departments', icon: Building2 },
     { label: 'Dorms', to: '/admin/dorms', icon: Home },
+    { label: 'Assignments', to: '/admin/assignments', icon: ArrowRightLeft },
+    { label: 'Streams', to: '/admin/streams', icon: Layers },
   ],
   teacher: [
     { label: 'Dashboard', to: '/teacher', icon: LayoutDashboard },
